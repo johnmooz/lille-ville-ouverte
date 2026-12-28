@@ -25,7 +25,7 @@ ol{padding-left:22px;max-width:68ch}li{margin:7px 0}
 figure{margin:0}img{width:100%;border-radius:12px;display:block}figcaption{color:#b8c3ca;font-size:15px;margin-top:6px}
 .tb{overflow-x:auto;margin-bottom:12px}.cfg{border-collapse:collapse;width:100%;background:#182128;border-radius:14px;overflow:hidden}.cfg th,.cfg td{text-align:left;padding:11px 14px;border-top:1px solid #34434e;vertical-align:top}.cfg thead th{border-top:0;color:#e2412f}.cfg tbody th{color:#b8c3ca;font-weight:600}.ch p a{color:#ffb0a4}.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:16px}.ch>div{background:#182128;border:1px solid #34434e;border-radius:18px;padding:20px;display:flex;flex-direction:column}.ch h2{margin:0 0 6px;font-size:22px}.ch p{flex:1}.bo{display:block;text-align:center;font-weight:700;font-size:19px;color:#fff;background:#e2412f;border-radius:12px;padding:15px 18px;text-decoration:none}.bo:hover{background:#ff6a55}.ch button{font-size:19px;padding:15px 18px}
 @media(max-width:600px){.cfg{font-size:14px}.cfg th,.cfg td{padding:9px 8px}}
-</style>
+ol a{color:#ff9a8a}.ipa{margin-top:10px}.ip{margin:10px 0 0;flex:0!important}</style>
 </head>
 <body>
 <a class="r" href="https://johnmooz.github.io/news/">← Portail</a>
@@ -34,7 +34,7 @@ figure{margin:0}img{width:100%;border-radius:12px;display:block}figcaption{color
 <section class="ch">
 <div><h2>Dans le navigateur</h2><p>Sur ordinateur ou téléphone, sans rien installer. 41 Mo à charger au départ.</p><a class="bo" href="jeu/">Jouer maintenant</a></div>
 <div><h2>Téléphone Android</h2><p>L’application contient tout le jeu et marche sans internet. Android 7 ou plus récent, téléphone récent conseillé. <a href="jeu/installer.html">Aide à l’installation</a></p><a class="bo" href="Lille_Ville_Ouverte_Android.apk" download>Télécharger pour Android (42 Mo)</a></div>
-<div><h2>iPhone et iPad</h2><p>Le jeu s’ajoute à ton écran d’accueil depuis Safari, avec son icône. Il marche sans internet après le premier chargement.</p><a class="bo" href="jeu/installer.html">Installer sur iPhone</a></div>
+<div><h2>iPhone et iPad</h2><p>Le jeu s’ajoute à ton écran d’accueil depuis Safari, avec son icône. Il marche sans internet après le premier chargement.</p><a class="bo" href="jeu/installer.html">Installer sur iPhone</a><a class="bo ipa" href="Lille_Ville_Ouverte_iPhone.ipa" download>Télécharger l’IPA (41 Mo)</a><p class="ip"><a href="#ipa">Comment installer l’IPA</a></p></div>
 <div><h2>Casque Quest</h2><p>L’application contient tout le jeu et marche sans internet. Quest 2, Quest Pro, Quest 3 et 3S. L’installation est expliquée plus bas.</p><a class="bo" href="Lille_Ville_Ouverte_Quest.apk" download>Télécharger pour Quest (42 Mo)</a></div>
 <div><h2>PC Windows</h2><p>La version la plus belle, pour Windows 64 bits. Pas de compte ni d’installation, et le jeu marche sans internet.</p><button id="b">Télécharger pour Windows (186 Mo)</button></div>
 </section>
@@ -45,6 +45,8 @@ figure{margin:0}img{width:100%;border-radius:12px;display:block}figcaption{color
 <video controls playsinline preload="none" poster="vr-place.webp" style="width:100%;border-radius:14px;display:block;background:#000"><source src="video-vr.mp4" type="video/mp4"></video>
 <p class="s" style="margin-top:8px">Images prises dans un casque simulé sur ordinateur.</p>
 <div class="g"><figure><img loading="lazy" src="vr-volant.webp" alt="Au volant, façade de l’Esplanade"><figcaption>Au volant, façade de l’Esplanade</figcaption></figure><figure><img loading="lazy" src="vr-helico.webp" alt="Grand’Place vue de l’hélicoptère"><figcaption>La Grand’Place en hélicoptère</figcaption></figure><figure><img loading="lazy" src="vr-menu.webp" alt="Panneau des codes secrets"><figcaption>Le menu se pointe avec la main</figcaption></figure><figure><img loading="lazy" src="telephone.webp" alt="Boutons tactiles sur téléphone"><figcaption>La version téléphone</figcaption></figure></div>
+<h2 id="ipa">Installer l’IPA sur iPhone ou iPad</h2>
+<ol><li>Sur ton PC ou ton Mac, télécharge <a href="Lille_Ville_Ouverte_iPhone.ipa" download>Lille_Ville_Ouverte_iPhone.ipa</a> et installe <a href="https://sideloadly.io/">Sideloadly</a>, gratuit.</li><li>Branche l’iPhone en USB et touche <b>Se fier</b> sur son écran.</li><li>Dépose le fichier IPA dans Sideloadly, indique ton identifiant Apple, puis clique sur <b>Start</b>.</li><li>Sur l’iPhone, ouvre Réglages, Confidentialité et sécurité, <b>Mode développeur</b> : active-le et redémarre.</li><li>Dans Réglages, Général, <b>VPN et gestion de l’appareil</b>, touche ton identifiant et fais confiance à l’application.</li></ol><p class="s">Avec un identifiant Apple gratuit, Apple limite l’application à 7 jours : relance ensuite Sideloadly avec le même fichier. Trois applications de ce type au maximum par iPhone. L’icône ajoutée depuis Safari n’a aucune limite. Il faut iOS 16.4 ou plus récent.</p>
 <h2>Installer l’application sur le casque</h2>
 <ol>
 <li>Sur ton téléphone, dans l’application Meta Horizon, active le <b>mode développeur</b> du casque.</li>
