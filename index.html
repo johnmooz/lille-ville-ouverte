@@ -39,8 +39,19 @@ ol a{color:#ff9a8a}.ipa{margin-top:10px}.ip{margin:10px 0 0;flex:0!important}</s
 <div><h2>PC Windows</h2><p>La version la plus belle, pour Windows 64 bits. Pas de compte ni d’installation, et le jeu marche sans internet.</p><button id="b">Télécharger pour Windows (186 Mo)</button></div>
 </section>
 <section class="dl" style="padding:14px 22px"><progress id="p" max="1" value="0" hidden></progress>
-<p id="m" class="s" role="status" style="margin:0">Le jeu est gratuit. Web, téléphone et casque : version 10. Windows : version 9.0.</p>
+<p id="m" class="s" role="status" style="margin:0">Le jeu est gratuit. Version 11 partout : navigateur, téléphone, casque et Windows.</p>
 </section>
+<h2>Nouveautés de la version 11</h2>
+<ul style="padding-left:22px;max-width:68ch">
+<li><b>Restaurants des grandes chaînes</b> où entrer et commander : McDonald’s, Burger King, Quick, KFC, Five Guys, Flunch, Domino’s, Subway, O’Tacos, Starbucks et Five Pizza. Un repas redonne de la santé.</li>
+<li><b>O’tera</b> à Saint-André et face au parc Jean-Baptiste Lebas : halle en bois, étals de fruits et légumes, crèmerie, boucherie, vrac, et caisses où tu scannes toi-même.</li>
+<li><b>Salles de sport</b> : huit Basic-Fit en ville et un à Lillenium, Fitness Park, Sportloft et deux autres salles. Une douzaine de machines utilisables : appuie en rythme pour réussir ta série.</li>
+<li><b>Forme physique</b> sur 10 niveaux : plus tu t’entraînes, plus tu cours longtemps.</li>
+<li><b>Decathlon City</b> rue de Béthune : tenues, chaussures de course, vélos et tentes.</li>
+<li>Tous ces lieux ont leur icône sur la carte.</li>
+</ul>
+<div class="g"><figure><img loading="lazy" src="mcdonalds.webp" alt="McDonald’s de la Grand’Place"><figcaption>McDonald’s de la Grand’Place</figcaption></figure><figure><img loading="lazy" src="burger-king.webp" alt="Burger King : bornes, comptoir et fontaine à boissons"><figcaption>Burger King : bornes, comptoir et fontaine à boissons</figcaption></figure><figure><img loading="lazy" src="otera.webp" alt="O’tera, avenue de la Résistance à Saint-André"><figcaption>O’tera, avenue de la Résistance à Saint-André</figcaption></figure><figure><img loading="lazy" src="otera-halle.webp" alt="La halle d’O’tera"><figcaption>La halle d’O’tera</figcaption></figure><figure><img loading="lazy" src="salle-de-sport.webp" alt="Basic-Fit : cardio et zone fonctionnelle"><figcaption>Basic-Fit : cardio et zone fonctionnelle</figcaption></figure><figure><img loading="lazy" src="developpe-couche.webp" alt="Une série de développé couché"><figcaption>Une série de développé couché</figcaption></figure><figure><img loading="lazy" src="kfc-nuit.webp" alt="KFC, place de la Gare, le soir"><figcaption>KFC, place de la Gare, le soir</figcaption></figure><figure><img loading="lazy" src="decathlon.webp" alt="Decathlon City"><figcaption>Decathlon City</figcaption></figure></div>
+<p class="s">Les adresses viennent d’annuaires et de la base nationale des adresses. Les enseignes sont écrites en lettres simples, sans logo. Les prix, les cartes et les intérieurs sont approchés.</p>
 <h2>La réalité virtuelle</h2>
 <video controls playsinline preload="none" poster="vr-place.webp" style="width:100%;border-radius:14px;display:block;background:#000"><source src="video-vr.mp4" type="video/mp4"></video>
 <p class="s" style="margin-top:8px">Images prises dans un casque simulé sur ordinateur.</p>
@@ -260,7 +271,7 @@ ol a{color:#ff9a8a}.ipa{margin-top:10px}.ip{margin:10px 0 0;flex:0!important}</s
 </main>
 <script>
 // Le jeu dépasse la taille permise par GitHub pour un fichier : il est stocké en morceaux, réunis ici en un seul zip.
-const NOM='Lille_Ville_Ouverte_Windows.zip',P=[["Lille_Ville_Ouverte_Windows.zip.001", 47185920, "2375e36a2120c5b98b098ebd21dd5dcf5c4e4c8548c149079ea0b25e01ea0ab7"], ["Lille_Ville_Ouverte_Windows.zip.002", 47185920, "bdf94bce854d44b64b69b0586edd5c8114739e1ca8f9498dda23cc4aba298858"], ["Lille_Ville_Ouverte_Windows.zip.003", 47185920, "167c634f0af02d4f643169005299c0974a41472cb59733879879144ce8df3b83"], ["Lille_Ville_Ouverte_Windows.zip.004", 44704552, "ac025de0ae55374eec021962c3b88eed816717974a3bcda4152b791e7104f322"]],TOTAL=P.reduce((a,p)=>a+p[1],0);
+const NOM='Lille_Ville_Ouverte_Windows.zip',P=[["Lille_Ville_Ouverte_Windows.zip.001", 47185920, "4abf7aa2019bffa95add9a1fb7adb28cc0190d777b39faa78eb48666cfa2ae8f"], ["Lille_Ville_Ouverte_Windows.zip.002", 47185920, "b1e1892165c7aecda1f0ff45d18a092e418d8fc4af84fcf2b2044e5a3afaab83"], ["Lille_Ville_Ouverte_Windows.zip.003", 47185920, "df27c3201b2fc2ac4ebde64791de1d1ace169fb95d5254dc315308c6ea6f43a0"], ["Lille_Ville_Ouverte_Windows.zip.004", 44743145, "cb64a20d9adf5d5ef296b72baeaae154d192f00315533d8e09539ca447673a64"]],TOTAL=P.reduce((a,p)=>a+p[1],0);
 const $=i=>document.getElementById(i),B=$('b'),G=$('p'),M=$('m'),Mo=n=>Math.round(n/1e6);let run=false,url=null;
 const dit=(t,c='s')=>{M.textContent=t;M.className=c};
 async function part([n,taille,sha],vu){for(let e=0;;e++){try{const r=await fetch(n);if(!r.ok)throw Error('erreur '+r.status);const L=[],R=r.body.getReader();let k=0;for(;;){const{done,value}=await R.read();if(done)break;L.push(value);k+=value.length;vu(k)}const b=new Blob(L);if(b.size!=taille)throw Error('morceau incomplet');if(crypto.subtle){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!=sha)throw Error('morceau abîmé')}return b}catch(x){if(e>=3)throw x;vu(0);await new Promise(r=>setTimeout(r,1500*(e+1)))}}}

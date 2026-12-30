@@ -4,7 +4,7 @@ for(const f of fs.readdirSync(D+'/locales'))if(!['fr.pak','en-US.pak'].includes(
 fs.rmSync(D+'/resources/default_app.asar',{force:true});const A=D+'/resources/app';fs.cpSync('exe',A,{recursive:true});fs.rmSync(A+'/icone.png',{force:true});fs.mkdirSync(A+'/jeu');for(const f of['index.html','jeu.js','ville.bin'])fs.copyFileSync('build/'+f,A+'/jeu/'+f);fs.cpSync('build/ecran',A+'/jeu/ecran',{recursive:true});
 const e=PE.NtExecutable.from(fs.readFileSync(D+'/electron.exe')),r=PE.NtExecutableResource.from(e),ic=RE.Data.IconFile.from(fs.readFileSync('exe/icone.ico'));
 for(const g of RE.Resource.IconGroupEntry.fromEntries(r.entries))RE.Resource.IconGroupEntry.replaceIconsForResource(r.entries,g.id,g.lang,ic.icons.map(i=>i.data));
-const v=RE.Resource.VersionInfo.fromEntries(r.entries)[0];v.setFileVersion(9,0,0,0);v.setProductVersion(9,0,0,0);for(const l of v.getAllLanguagesForStringValues())v.setStringValues(l,{ProductName:N,FileDescription:N,CompanyName:'',InternalName:N,OriginalFilename:N+'.exe'});v.outputToResourceEntries(r.entries);r.outputResource(e);fs.writeFileSync(`${D}/${N}.exe`,Buffer.from(e.generate()));fs.unlinkSync(D+'/electron.exe');
+const v=RE.Resource.VersionInfo.fromEntries(r.entries)[0];v.setFileVersion(11,0,0,0);v.setProductVersion(11,0,0,0);for(const l of v.getAllLanguagesForStringValues())v.setStringValues(l,{ProductName:N,FileDescription:N,CompanyName:'',InternalName:N,OriginalFilename:N+'.exe'});v.outputToResourceEntries(r.entries);r.outputResource(e);fs.writeFileSync(`${D}/${N}.exe`,Buffer.from(e.generate()));fs.unlinkSync(D+'/electron.exe');
 fs.writeFileSync(D+'/LISEZ-MOI.txt','\ufeff'+`LILLE VILLE OUVERTE
 
 Pour jouer : double-clique sur "Lille Ville Ouverte.exe" (garde tous les fichiers dans ce dossier).
@@ -26,6 +26,13 @@ Les sauvegardes sont dans Documents\\Lille Ville Ouverte.
 Si le jeu n'est pas fluide : Options, Qualité des graphismes, Moyenne ou Basse.
 
 Jeu original. Rues, ponts, relief, contours et hauteurs des bâtiments viennent des données de l'IGN, à l'échelle 1:1. La couleur des toits vient de la photo aérienne de l'IGN. Les façades ordinaires sont générées ; les principaux monuments sont modélisés à la main, simplifiés, en regardant de vraies photos. Quelques lieux portent leur vrai nom, écrit sans logo ; leurs intérieurs sont reconstitués, pas relevés. Le jeu n'est lié à aucun d'eux. Les autres commerces, les véhicules, les personnages et les bandes sont inventés.
+
+Nouveautés de la version 11
+  Restaurants où entrer et commander (E) : McDonald's, Burger King, Quick, KFC, Five Guys, Flunch, Domino's,
+  Subway, O'Tacos, Starbucks et Five Pizza. Un repas redonne de la santé.
+  O'tera à Saint-André et face au parc Jean-Baptiste Lebas. Decathlon rue de Béthune.
+  Salles de sport : Basic-Fit, Fitness Park et d'autres. E sur une machine libre, puis Espace en rythme.
+  La forme monte sur 10 niveaux : tu cours plus longtemps sans te fatiguer.
 
 Nouveautés de la version 9
   Codes secrets. Clavier : C pendant le jeu, puis le mot. Manette : LB et RB maintenus, puis la suite.
