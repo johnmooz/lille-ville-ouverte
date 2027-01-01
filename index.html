@@ -39,8 +39,15 @@ ol a{color:#ff9a8a}.ipa{margin-top:10px}.ip{margin:10px 0 0;flex:0!important}</s
 <div><h2>PC Windows</h2><p>La version la plus belle, pour Windows 64 bits. Pas de compte ni d’installation, et le jeu marche sans internet.</p><button id="b">Télécharger pour Windows (184 Mo)</button></div>
 </section>
 <section class="dl" style="padding:14px 22px"><progress id="p" max="1" value="0" hidden></progress>
-<p id="m" class="s" role="status" style="margin:0">Le jeu est gratuit. Version 12 partout : navigateur, téléphone, casque et Windows.</p>
+<p id="m" class="s" role="status" style="margin:0">Le jeu est gratuit. Version 12.1 partout : navigateur, téléphone, casque et Windows.</p>
 </section>
+<h2>Nouveautés de la version 12.1</h2>
+<p><b>Trajets guidés</b> : ouvre la carte et choisis un trajet. Une voiture t’attend au départ et le GPS enchaîne les étapes.</p>
+<ul style="padding-left:22px;max-width:68ch">
+<li>139 rue Colbert → boulevard Vauban → façade de l’Esplanade → collège Anne Frank → place de la Cessoie (7,0 km)</li>
+<li>139 rue Colbert → rue de Solférino → Grand’Place → gare Lille-Flandres (3,2 km)</li>
+<li>Place de la Cessoie → rue Jeanne d’Arc à La Madeleine (3,0 km)</li>
+</ul>
 <h2>Nouveautés de la version 12</h2>
 <ul style="padding-left:22px;max-width:68ch">
 <li><b>Toits à leur vraie forme</b> : leur hauteur et leurs pentes viennent du relevé laser de l’IGN, pour presque tous les bâtiments de la carte.</li>
@@ -196,7 +203,7 @@ ol a{color:#ff9a8a}.ipa{margin-top:10px}.ip{margin:10px 0 0;flex:0!important}</s
 <tr><th scope="row">Écran</th><td>1280 × 720</td><td>1920 × 1080</td></tr>
 <tr><th scope="row">Réglages du jeu</th><td>Qualité Basse</td><td>Qualité Haute</td></tr>
 </tbody></table></div>
-<p class="s">Ces valeurs sont des estimations. Le jeu prend environ 350 Mo une fois extrait, plus 186 Mo pour le zip, que tu peux ensuite supprimer. Internet ne sert qu’au téléchargement. Pense à mettre à jour le pilote de ta carte graphique.</p>
+<p class="s">Ces valeurs sont des estimations. Le jeu prend environ 350 Mo une fois extrait, plus 184 Mo pour le zip, que tu peux ensuite supprimer. Internet ne sert qu’au téléchargement. Pense à mettre à jour le pilote de ta carte graphique.</p>
 <h2>Le jeu en images</h2>
 <div class="g">
 <figure><img src="demarrage.webp" alt="L’écran de démarrage en mosaïque" loading="lazy"><figcaption>L’écran de démarrage</figcaption></figure>
@@ -279,7 +286,7 @@ ol a{color:#ff9a8a}.ipa{margin-top:10px}.ip{margin:10px 0 0;flex:0!important}</s
 </main>
 <script>
 // Le jeu dépasse la taille permise par GitHub pour un fichier : il est stocké en morceaux, réunis ici en un seul zip.
-const NOM='Lille_Ville_Ouverte_Windows.zip',P=[["Lille_Ville_Ouverte_Windows.zip.001", 47185920, "473678d04cc06d46ecb37e02a1ec758e128742433baeb38e592fd0d7fdacba50"], ["Lille_Ville_Ouverte_Windows.zip.002", 47185920, "bc5ab9392f785b4e791dcaf36370d782a299a28001d99f7e4bce9f9663254508"], ["Lille_Ville_Ouverte_Windows.zip.003", 47185920, "a3f2261990c7e31a33e2f8876ea97b49920b0f5a17a4962263409247720d94f7"], ["Lille_Ville_Ouverte_Windows.zip.004", 42927572, "abc798cbb412e797b73c08f492635fecd3a5dad4ec01da8a402f60903646034d"]],TOTAL=P.reduce((a,p)=>a+p[1],0);
+const NOM='Lille_Ville_Ouverte_Windows.zip',P=[["Lille_Ville_Ouverte_Windows.zip.001", 47185920, "91e65864cc85d912ad4a004adfd5ccfab8b7cc550ed24bc49ea142de80182ddf"], ["Lille_Ville_Ouverte_Windows.zip.002", 47185920, "e2236cac16edb8d652676e501d71b868a623a1535fc40983589e53d4a85e25ac"], ["Lille_Ville_Ouverte_Windows.zip.003", 47185920, "ca7753b7bd66b067bd313f3664fa72341cc50e44265af6a915cc9147407622d2"], ["Lille_Ville_Ouverte_Windows.zip.004", 42929018, "5e213c02e218c9f9093251e0700120ec06c3b60355e26dacb3778934db115cc6"]],TOTAL=P.reduce((a,p)=>a+p[1],0);
 const $=i=>document.getElementById(i),B=$('b'),G=$('p'),M=$('m'),Mo=n=>Math.round(n/1e6);let run=false,url=null;
 const dit=(t,c='s')=>{M.textContent=t;M.className=c};
 async function part([n,taille,sha],vu){for(let e=0;;e++){try{const r=await fetch(n);if(!r.ok)throw Error('erreur '+r.status);const L=[],R=r.body.getReader();let k=0;for(;;){const{done,value}=await R.read();if(done)break;L.push(value);k+=value.length;vu(k)}const b=new Blob(L);if(b.size!=taille)throw Error('morceau incomplet');if(crypto.subtle){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!=sha)throw Error('morceau abîmé')}return b}catch(x){if(e>=3)throw x;vu(0);await new Promise(r=>setTimeout(r,1500*(e+1)))}}}
