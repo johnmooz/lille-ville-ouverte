@@ -131,12 +131,12 @@ export function prep13(){const pris=new Set(),vus=new Set(),F=[];
  const mis=new Set(LI.map(f=>f.ix));Z.colbert=Z.colbert.filter(f=>!mis.has(f.ix)&&S_(f.x,f.y)>560);for(const f of LI)nu(f);}
 // ---------- dessin
 const NOIR='#1c1f22';
-function baie(m,u,y,w,h,q,o={}){const f=o.f??q.f??0,cad=o.cad||q.cad||'#eef0ee',zo=.13;m.fen(u,y,w,h,{f,enc:q.e||0,le:q.le||.22,cad,o:zo,mx:1,my:1,ap:q.e||'#b9b4a8'});const H=f===1?h-w/2:f===3?h-w*.18:h,ti=y+H*.74;m.b('M',u,ti,zo+.13,w-.06,.07,.04,cad);if(w>.65)m.b('M',u,y+H*.37,zo+.13,.07,H*.74,.04,cad);if(w>1.5)for(const s of[-1,1])m.b('M',u+s*w*.27,y+H*.37,zo+.13,.05,H*.74,.04,cad);
+export function baie(m,u,y,w,h,q,o={}){const f=o.f??q.f??0,cad=o.cad||q.cad||'#eef0ee',zo=.13;m.fen(u,y,w,h,{f,enc:q.e||0,le:q.le||.22,cad,o:zo,mx:1,my:1,ap:q.e||'#b9b4a8'});const H=f===1?h-w/2:f===3?h-w*.18:h,ti=y+H*.74;m.b('M',u,ti,zo+.13,w-.06,.07,.04,cad);if(w>.65)m.b('M',u,y+H*.37,zo+.13,.07,H*.74,.04,cad);if(w>1.5)for(const s of[-1,1])m.b('M',u+s*w*.27,y+H*.37,zo+.13,.05,H*.74,.04,cad);
  if(q.lin)m.b('B',u,y+h+.14,.16,w+.3,.26,.08,q.lin);else if(!q.e&&q.m==='B')m.f('B',m.arc(w+.5,.34,6).map(([a,b])=>[a,Math.max(0,b-.02)*.8]),u,y+h-(f===1?.1:f===3?.04:0),.1,.06,q.c);
  if(q.cle)m.f('S',[[-.13,0],[.13,0],[.19,.42],[-.19,.42]],u,y+h-.06,.18,.12,q.e);
  if(q.ped===1)m.f('S',[[-w*.72,0],[w*.72,0],[0,.42]],u,y+h+.16,.14,.14,q.e);if(q.ped===2){m.b('S',u,y+h+.28,.24,w+.55,.14,.26,q.e);m.s('S',u,y+h+.1,.24,.15,q.e,.2,.12,6)}if(q.ped===3){m.f('S',m.seg(w+.5,.3,.3),u,y+h+.02,.16,.12,q.e);m.s('S',u,y+h+.22,.28,.11,q.e,.15,.1,6)}
  if(q.ra&&!o.sr)for(const k of[.22,.42])m.b('M',u,y+k,zo+.2,w+.06,.035,.035,NOIR)}
-function balcon(m,u,y,w,c=NOIR,e='#d8d2c4'){m.b('S',u,y-.06,.5,w,.16,.86,e);for(const s of[-1,1])m.b('S',u+s*(w/2-.2),y-.28,.34,.18,.34,.5,e);m.garde(u,y+.02,w-.08,.12,.95,c,.74)}
+export function balcon(m,u,y,w,c=NOIR,e='#d8d2c4'){m.b('S',u,y-.06,.5,w,.16,.86,e);for(const s of[-1,1])m.b('S',u+s*(w/2-.2),y-.28,.34,.18,.34,.5,e);m.garde(u,y+.02,w-.08,.12,.95,c,.74)}
 function rdc(m,H,h0,q,r,P){const L=m.L,g=q.g,pw=L/q.n;
  if(g.br)m.b('B',0,h0/2,.09,L-.02,h0,.14,g.br===1?'#9c4f3a':g.br);else if(g.gr)m.b('S',0,h0/2,.09,L-.02,h0,.14,g.gr);
  if(g.t==='v'){const fo=g.fo,po=L>3.4,pb=g.pb?1.25:0,w=L-.45-pb,u0=-pb/2,d=w/2-.55,hv=h0-.85;if(pb)porteM(m,L/2-.75,1,2.7,g.pb);
@@ -156,7 +156,7 @@ function rdc(m,H,h0,q,r,P){const L=m.L,g=q.g,pw=L/q.n;
  function fenR(u,w){const h=Math.min(2,h0-1.45);baie(m,u,.98,w,h,q,{f:g.gf?1:q.f===1?3:q.f,cad:g.cad,sr:1});if(g.vb||g.gris)for(let k=0;k<(g.gris?7:12);k++)m.b('M',u,1.05+k*h/(g.gris?7:12),.29,w-.05,h/(g.gris?7:12)-.02,.03,g.gris===1?'#8b9097':typeof g.gris==='string'?g.gris:k%2?'#e9ebec':'#dfe2e4');if(g.vol)for(const s of[-1,1]){m.b('M',u+s*(w*.75+.06),.98+h/2,.24,w*.46,h,.06,g.vol);for(let k=0;k<9;k++)m.b('M',u+s*(w*.75+.06),1.1+k*h/9.4,.28,w*.36,.05,.03,g.vol)}if(g.vf)m.f('M',m.seg(w,h,.1),u,.98,.26,.04,g.vf);m.b('M',u,.36,.24,w*.5,.28,.03,'#2a2c2e')}
  if(g.plant)for(let k=0;k<26;k++)m.s('M',-L/2+.5+r()*.5,r()*3.2,.3,.16+r()*.14,['#3f6a35','#4f7d3c','#335a2c'][k%3],.18,.12,5);
  if(g.angle){const u=-L/2+1.6;m.b('S',u,1.75,.2,2.9,3.4,.12,'#dcd6c8');m.b('G',u,1.75,.28,2.2,1.9,.03,'#fff');m.b('B',u,.4,.28,2.9,.8,.08,'#85888c');m.texte(g.angle[0],u,3.22,.28,2.6,.42,'#3a3c3f',null,'bold {}px Georgia,serif');m.b('M',u,2.9,.85,2.9,.04,1.2,'#77757d',-.36);m.b('M',u,2.6,1.38,2.9,.3,.03,'#4b4a52');m.texte(g.angle[1],u,2.6,1.41,1.6,.26,'#f4f1ea',null,'italic {}px Georgia,serif')}}
-function facade(m,H,q,r,cote){const L=m.L,P={};if(cote){const k=L/(m.K.Lp||6);q={...q,n:Math.max(1,Math.min(9,Math.round(L/3.1))),bal:0,bal2:0,lu:q.ms?Math.round(L/5):0,g:q.g.t==='v'&&(L<15||q.g.k)?{...q.g,pb:0,tab:0,k:0,nom:q.coin===1?q.g.nom:q.coin}:{...M(q.g),angle:0,c:0}};if(q.coin==='BOULANGERIE'||typeof q.coin==='string')q.g={t:'v',nom:q.coin,co:'#3a3c3f',fo:'#dcd6c8',gr:'#dcd6c8',gr2:'#85888c',st:'#4b4a52'};void k}
+export function facade(m,H,q,r,cote){const L=m.L,P={};if(cote){const k=L/(m.K.Lp||6);q={...q,n:Math.max(1,Math.min(9,Math.round(L/3.1))),bal:0,bal2:0,lu:q.ms?Math.round(L/5):0,g:q.g.t==='v'&&(L<15||q.g.k)?{...q.g,pb:0,tab:0,k:0,nom:q.coin===1?q.g.nom:q.coin}:{...M(q.g),angle:0,c:0}};if(q.coin==='BOULANGERIE'||typeof q.coin==='string')q.g={t:'v',nom:q.coin,co:'#3a3c3f',fo:'#dcd6c8',gr:'#dcd6c8',gr2:'#85888c',st:'#4b4a52'};void k}
  const c=q.c,ne=q.fl,h0=Math.min(q.g.t==='v'?3.75:3.55,H*.45),he=(H-h0-.45)/ne,nb=q.n,pw=L/nb,w=Math.min(q.w||1.15,pw*.66),hw=Math.min(he*.68,2.2);
  m.b(q.m,0,H/2,.06,L-.02,H,.14,c);rdc(m,H,h0,q,r,P);
  const e_=q.e||(q.m==='B'?'#a69d90':c);m.b('S',0,h0+.04,.18,L,.18,.2,e_);

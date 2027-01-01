@@ -3,7 +3,8 @@ import{itineraire,surRue,rueProche,surArete,sol,relief}from'./ville.js';
 export const TRAJETS=[
 {n:'Colbert → Cessoie',t:'Du 139 rue Colbert à la place de la Cessoie',d:[-1435,-533,'','Rue Colbert'],e:[[-1040,-90,'Boulevard Vauban','Boulevard Vauban'],[-728,599,'Façade de l\'Esplanade','Façade de l\'Esplanade'],[-2560,1316,'Collège Anne Frank, Lambersart'],[-1956,2345,'Place de la Cessoie']]},
 {n:'Colbert → Gare Flandres',t:'Du 139 rue Colbert à la gare Lille-Flandres',s_:1.2,d:[-1435,-533,'','Rue Colbert'],e:[[-880,-400,'Rue de Solférino','Rue de Solférino'],[-381,-826,'Rue de Solférino, côté République','Rue de Solférino'],[10,22,'Grand\'Place','Place du Général de Gaulle',1],[405,-35,'Gare Lille-Flandres']]},
-{n:'Cessoie → Jeanne d\'Arc',t:'De la place de la Cessoie à la rue Jeanne d\'Arc',d:[-1956,2345,''],e:[[254,2471,'Rue Jeanne d\'Arc, La Madeleine','Rue Jeanne d\'Arc']]}];
+{n:'Cessoie → Jeanne d\'Arc',t:'De la place de la Cessoie à la rue Jeanne d\'Arc',d:[-1956,2345,''],e:[[254,2471,'Rue Jeanne d\'Arc, La Madeleine','Rue Jeanne d\'Arc']]},
+{n:'Hippodrome → Rocade',t:'De la piscine Marx Dormoy à la rocade par l\'avenue de l\'Hippodrome',d:[-1981,-6,'','Avenue Léo Lagrange'],e:[[-2461,842,'Avenue de l\'Hippodrome','Avenue de l\'Hippodrome'],[-2500,1289,'Collège Anne Frank','Avenue du Maréchal Foch'],[-2227,1833,'Rue du Bourg','Rue du Bourg'],[-1547,1504,'Rue de Lille','Rue de Lille'],[-1363,1272,'La rocade','Rue de Lille']]}];
 // point exact sur la chaussée, dans la rue voulue si elle est nommée
 const pt=e=>{const r=rueProche(e[0],e[1],0,a=>(a.voit||e[4])&&!a.z&&!a.k&&(!e[3]||a.n===e[3]));if(!r.e)return[e[0],e[1]];const p=surArete(r.e,Math.max(.5,Math.min(r.e.l-.5,r.t)));return[p[0],p[1]]};
 const lon=r=>{let s=0;for(let i=1;i<r.length;i++)s+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);return s};
