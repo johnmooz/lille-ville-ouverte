@@ -4,7 +4,7 @@ for(const f of fs.readdirSync(D+'/locales'))if(!['fr.pak','en-US.pak'].includes(
 fs.rmSync(D+'/resources/default_app.asar',{force:true});const A=D+'/resources/app';fs.cpSync('exe',A,{recursive:true});fs.rmSync(A+'/icone.png',{force:true});fs.mkdirSync(A+'/jeu');for(const f of['index.html','jeu.js','ville.bin'])fs.copyFileSync('build/'+f,A+'/jeu/'+f);fs.cpSync('build/ecran',A+'/jeu/ecran',{recursive:true});
 const e=PE.NtExecutable.from(fs.readFileSync(D+'/electron.exe')),r=PE.NtExecutableResource.from(e),ic=RE.Data.IconFile.from(fs.readFileSync('exe/icone.ico'));
 for(const g of RE.Resource.IconGroupEntry.fromEntries(r.entries))RE.Resource.IconGroupEntry.replaceIconsForResource(r.entries,g.id,g.lang,ic.icons.map(i=>i.data));
-const v=RE.Resource.VersionInfo.fromEntries(r.entries)[0];v.setFileVersion(12,1,0,0);v.setProductVersion(12,1,0,0);for(const l of v.getAllLanguagesForStringValues())v.setStringValues(l,{ProductName:N,FileDescription:N,CompanyName:'',InternalName:N,OriginalFilename:N+'.exe'});v.outputToResourceEntries(r.entries);r.outputResource(e);fs.writeFileSync(`${D}/${N}.exe`,Buffer.from(e.generate()));fs.unlinkSync(D+'/electron.exe');
+const v=RE.Resource.VersionInfo.fromEntries(r.entries)[0];v.setFileVersion(12,2,0,0);v.setProductVersion(12,2,0,0);for(const l of v.getAllLanguagesForStringValues())v.setStringValues(l,{ProductName:N,FileDescription:N,CompanyName:'',InternalName:N,OriginalFilename:N+'.exe'});v.outputToResourceEntries(r.entries);r.outputResource(e);fs.writeFileSync(`${D}/${N}.exe`,Buffer.from(e.generate()));fs.unlinkSync(D+'/electron.exe');
 fs.writeFileSync(D+'/LISEZ-MOI.txt','\ufeff'+`LILLE VILLE OUVERTE
 
 Pour jouer : double-clique sur "Lille Ville Ouverte.exe" (garde tous les fichiers dans ce dossier).
@@ -26,6 +26,10 @@ Les sauvegardes sont dans Documents\\Lille Ville Ouverte.
 Si le jeu n'est pas fluide : Options, Qualité des graphismes, Moyenne ou Basse.
 
 Jeu original. Rues, ponts, relief, contours et hauteurs des bâtiments viennent des données de l'IGN, à l'échelle 1:1. La couleur des toits vient de la photo aérienne de l'IGN. Les façades ordinaires sont générées ; les principaux monuments sont modélisés à la main, simplifiés, en regardant de vraies photos. Quelques lieux portent leur vrai nom, écrit sans logo ; leurs intérieurs sont reconstitués, pas relevés. Le jeu n'est lié à aucun d'eux. Les autres commerces, les véhicules, les personnages et les bandes sont inventés.
+
+Nouveautés de la version 12.2
+  Rue Colbert refaite maison par maison d'après photos, du boulevard de la Lorraine au boulevard Vauban
+  Église et square de la place Catinat, 14 commerces où entrer
 
 Nouveautés de la version 12.1
   Trajets guidés sur la carte (M) : Colbert - Cessoie, Colbert - gare Flandres, Cessoie - Jeanne d'Arc
